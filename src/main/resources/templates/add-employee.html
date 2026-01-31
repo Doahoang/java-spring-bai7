@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        .error { color: red; }
+    </style>
+</head>
+<body>
+
+<h2>Thêm nhân viên</h2>
+
+<form th:action="@{/add}" th:object="${employee}" method="post">
+
+    Tên:
+    <input type="text" th:field="*{name}">
+    <div class="error" th:if="${#fields.hasErrors('name')}"
+         th:errors="*{name}"></div>
+    <br>
+
+    Email:
+    <input type="text" th:field="*{email}">
+    <div class="error" th:errors="*{email}"></div>
+    <br>
+
+    Lương:
+    <input type="number" th:field="*{salary}">
+    <div class="error" th:errors="*{salary}"></div>
+    <br>
+
+    Giới tính:
+    <input type="radio" th:field="*{gender}" value="Nam"> Nam
+    <input type="radio" th:field="*{gender}" value="Nữ"> Nữ
+    <br><br>
+
+    Phòng ban:
+    <select th:field="*{department}">
+        <option th:each="d : ${departments}"
+                th:value="${d.key}"
+                th:text="${d.value}">
+        </option>
+    </select>
+    <br><br>
+
+    Kỹ năng:
+    <span th:each="s : ${skills}">
+        <input type="checkbox" th:field="*{skills}" th:value="${s}">
+        <span th:text="${s}"></span>
+    </span>
+    <br><br>
+
+    <button type="submit">Gửi</button>
+</form>
+
+</body>
+</html>
